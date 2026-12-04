@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import { ageOn } from './age';
 
 class Required extends Component {
   constructor(props) {
@@ -7,7 +6,6 @@ class Required extends Component {
     this.state = {
       dob: '',
       age: null,
-      error: false,
     };
   }
 
@@ -16,8 +14,11 @@ class Required extends Component {
   };
 
   calculateAge = () => {
-    const age = ageOn(this.state.dob);
-    this.setState({ age, error: age === null });
+    const birthDate = new Date(this.state.dob);
+    const today = new Date();
+    const age = today.getFullYear() - birthDate.getFullYear();
+
+    this.setState({ age });
   };
 
   render() {
@@ -28,7 +29,6 @@ class Required extends Component {
         <div className="d-flex justify-content-center">
         <input
           type="date"
-          aria-label="Date of birth"
           value={this.state.dob}
           onChange={this.handleDateChange}
           style={{
@@ -39,8 +39,7 @@ class Required extends Component {
         />
         </div>
         <br/>
-        <button onClick={this.calculateAge} className="btn btn-primary px-4">Calculate Age</button>
-        {this.state.error && <h2>Enter a valid date in the past</h2>}
+        <button onClick={this.calculateAge} class="btn btn-primary px-4">Calculate Age</button>
         {this.state.age !== null && (
           <h2>You are {this.state.age} years old</h2>
         )}
